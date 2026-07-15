@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BatikLens</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="wrapper">
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <ellipse cx="20" cy="12" rx="7" ry="10"/>
+              <ellipse cx="20" cy="28" rx="7" ry="10"/>
+              <ellipse cx="12" cy="20" rx="10" ry="7"/>
+              <ellipse cx="28" cy="20" rx="10" ry="7"/>
+            </g>
+            <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+          </svg>
+          <div class="brand-text">
+            <h1>BatikLens</h1>
+            <p>Deteksi motif batik real-time &middot; YOLOv8</p>
+          </div>
+        </div>
+        <div class="kelas-badge-row">
+          <span class="kelas-badge">Ikat Celup</span>
+          <span class="kelas-badge">Insang</span>
+          <span class="kelas-badge">Kawung</span>
+          <span class="kelas-badge">Megamendung</span>
+          <span class="kelas-badge">Poleng</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- Panel Unggah -->
+      <section class="card panel-upload">
+        <h2 class="card-title">Unggah Gambar</h2>
+
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div id="uploadPrompt">
+            <svg class="upload-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 6 L24 30 M24 6 L14 16 M24 6 L34 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="6" y="34" width="36" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            </svg>
+            <p class="upload-text">Klik atau seret gambar ke sini</p>
+            <p class="upload-hint">JPG, PNG, WEBP — maks. 16 MB</p>
+          </div>
+          <img id="previewImg" alt="Preview Gambar" hidden />
+        </div>
+
+        <button class="btn-detect" id="btnDetect" disabled>
+          Deteksi Motif
+        </button>
+      </section>
+
+      <!-- Panel Hasil (selalu terlihat, tidak perlu scroll) -->
+      <section class="card panel-result" id="resultPanel">
+
+        <!-- Status kosong -->
+        <div class="state state-empty" id="stateEmpty">
+          <svg class="empty-illust" viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M10 55 Q 25 25, 40 55 T 70 55 T 100 55" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15 62 Q 30 38, 45 62 T 75 62 T 105 62" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+          </svg>
+          <p class="empty-title">Belum ada gambar</p>
+          <p class="empty-hint">Hasil deteksi akan tampil di sini setelah gambar diunggah dan diproses.</p>
+        </div>
+
+        <!-- Status loading -->
+        <div class="state state-loading" id="stateLoading" hidden>
+          <svg class="canting-loader" viewBox="0 0 120 80" aria-hidden="true">
+            <path id="cantingPath" d="M10 55 Q 25 25, 40 55 T 70 55 T 100 55" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle r="3" fill="currentColor">
+              <animateMotion dur="1.6s" repeatCount="indefinite" path="M10 55 Q 25 25, 40 55 T 70 55 T 100 55"/>
+            </circle>
+          </svg>
+          <p>Menorehkan garis deteksi&hellip;</p>
+          <small>Model YOLOv8n sedang memproses gambar</small>
+        </div>
+
+        <!-- Status hasil -->
+        <div class="state state-result" id="stateResult" hidden>
+          <div class="result-layout">
+            <div class="result-image-wrap">
+              <img id="resultImg" alt="Hasil Deteksi" />
+            </div>
+            <div class="result-info">
+              <div class="info-header">
+                <span id="totalFound"></span>
+                <span class="speed-tag" id="speedTag"></span>
+              </div>
+              <div id="detectionList" class="detection-list"></div>
+              <button class="btn-reset" id="btnReset">Deteksi Gambar Lain</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Dibuat oleh Muhamad Rayhan Adrian.</p>
+    </footer>
+
+  </div>
+
+  <!-- Script dipisah ke file tersendiri -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
